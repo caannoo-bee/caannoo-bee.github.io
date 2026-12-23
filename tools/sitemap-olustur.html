@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>sitemap.xml oluşturucu | cano66</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+    body { padding: 40px 0; }
+    textarea { width: 100%; min-height: 420px; background: var(--surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: 14px; padding: 16px; font: 13px/1.5 var(--mono); }
+  </style>
+</head>
+<body>
+  <main class="container narrow">
+    <h1 style="font-size:2rem">sitemap.xml oluşturucu</h1>
+    <p class="muted">games.js'e oyun ekledikten sonra bu sayfayı aç. Aşağıdaki metni kopyalayıp sitenin kökündeki <code>sitemap.xml</code> dosyasının içeriğiyle değiştir. (Yayınlanmamış gizlilik politikaları eklenmez.)</p>
+    <div class="btn-row" style="margin:18px 0">
+      <button class="btn btn-primary" id="copy" type="button">Kopyala</button>
+      <button class="btn" id="dl" type="button">sitemap.xml olarak indir</button>
+    </div>
+    <textarea id="out" readonly></textarea>
+  </main>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/games.js"></script>
+  <script>
+    (function () {
+      var base = (window.CANO66_SITE && window.CANO66_SITE.url) || "https://caannoo-bee.github.io/";
+      var today = new Date().toISOString().slice(0, 10);
+      var esc = function (s) { return s.replace(/&/g, "&amp;"); };
+      var rows = [["", "1.0"], ["games.html", "0.9"], ["about.html", "0.5"], ["contact.html", "0.5"], ["privacy.html", "0.6"]]
+        .map(function (r) { return { loc: base + r[0], pr: r[1], mod: today }; });
+      (window.CANO66_GAMES || []).forEach(function (g) {
+        rows.push({ loc: base + "game.html?id=" + encodeURIComponent(g.id), pr: "0.8", mod: today });
+        if (g.privacy && g.privacy.published) rows.push({ loc: base + "policy.html?game=" + encodeURIComponent(g.id), pr: "0.6", mod: g.privacy.updated || today });
+      });
+      var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        rows.map(function (r) { return "  <url><loc>" + esc(r.loc) + "</loc><lastmod>" + r.mod + "</lastmod><priority>" + r.pr + "</priority></url>"; }).join("\n") +
+        "\n</urlset>\n";
+      var out = document.getElementById("out"); out.value = xml;
+      document.getElementById("copy").onclick = function () { out.select(); document.execCommand("copy"); this.textContent = "Kopyalandı"; };
+      document.getElementById("dl").onclick = function () {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([xml], { type: "application/xml" })); a.download = "sitemap.xml"; a.click();
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>404 — Page not found | cano66</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#09090F">
+  <script>
+    /* GitHub Pages bu sayfayı her derinlikte (ör. /a/b/c) gösterir; göreli yollar bozulmasın diye
+       tüm bağlantılar sitenin köküne göre kurulur. Site bir proje deposundaysa ("kullanici.github.io/depo/")
+       kök otomatik bulunur; kendi alan adında ya da kullanici.github.io'da kök "/" olur. */
+    (function () {
+      var p = location.pathname.split("/").filter(Boolean);
+      var isProjectSite = /\.github\.io$/.test(location.hostname) && p.length > 0 && !/^cano66\.github\.io$/i.test(location.hostname);
+      var root = isProjectSite ? "/" + p[0] + "/" : "/";
+      if (location.protocol === "file:") root = "";
+      window.CANO66_ROOT = root;
+      document.write('<base href="' + root + '">');
+    })();
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body data-page="404" data-title="404.title">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <section class="error-page">
+      <div>
+        <p class="error-code grad-text">404</p>
+        <h1 data-i18n="404.title">Page not found</h1>
+        <p class="muted" data-i18n="404.text">The page you're looking for may have moved or never existed.</p>
+        <div class="btn-row" style="justify-content:center;margin-top:26px">
+          <a class="btn btn-primary" href="index.html" data-i18n="404.home">Back to home</a>
+          <a class="btn" href="games.html" data-i18n="nav.games">Games</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/games.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

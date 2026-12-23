@@ -1,0 +1,3 @@
+# app-ads.txt — cano66 (https://caannoo-bee.github.io/app-ads.txt)
+# Google AdMob
+google.com, pub-8211588633360620, DIRECT, f08c47fec0942fa0

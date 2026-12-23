@@ -1,0 +1,285 @@
+/* =========================================================================
+   cano66 — OYUN KATALOĞU
+   -------------------------------------------------------------------------
+   Yeni oyun eklemek için YALNIZCA bu dosyayı düzenlemen yeterli:
+     1. Görselleri assets/img/games/<id>/ klasörüne koy (icon, cover, shot-1…).
+     2. Aşağıdaki GAMES listesine yeni bir { … } bloğu ekle (en alttaki ŞABLON'u kopyala).
+     3. tools/sitemap-olustur.html sayfasını tarayıcıda açıp sitemap.xml'i yenile (isteğe bağlı ama önerilir).
+
+   Alanlar
+   -------
+   id            : Adreste görünen kısa ad (küçük harf, tire). Ör. "ruya-kitapcisi" → game.html?id=ruya-kitapcisi
+   order         : Sıralama (küçük olan önce).
+   featured      : true ise ana sayfada öne çıkar.
+   status        : "live" (Google Play'de) | "review" (incelemede / çok yakında) | "testing" (kapalı test) | "development"
+   accent        : Kartın vurgu rengi.
+   title, tagline, short, description, features : { tr: …, en: … }  (description paragraflar dizisidir)
+   genres        : { tr: [...], en: [...] }
+   languages     : Oyunun desteklediği diller (ISO kodları).
+   ageRating     : Ör. "PEGI 3 · ESRB Everyone"
+   package       : Android paket adı. Google Play bağlantısı bundan otomatik oluşur.
+   links         : { googlePlay: "", website: "", trailer: "" } (boşsa paket adından üretilir)
+   media         : icon, cover ({tr,en} ya da tek yol), screenshots ({tr,en} ya da dizi), orientation ("landscape" | "portrait")
+   contactEmail  : Oyunun destek e-postası (boşsa config.js'deki adres kullanılır).
+   privacy       : Gizlilik politikası. İki yol var:
+                     mode: "custom"   → sections: { tr: [...], en: [...] } ile metni kendin yazarsın.
+                     mode: "template" → dataSafety alanlarından politika OTOMATİK üretilir (Play Console
+                                         › Veri güvenliği formundaki cevaplarla aynı tutulmalı).
+                   published: false ise sayfa "yayın öncesinde eklenecek" der ve metin gösterilmez.
+                   updated: "YYYY-AA-GG"
+
+   Metin içinde **kalın** ve [bağlantı metni](https://adres) yazımı desteklenir.
+   ========================================================================= */
+
+(function () {
+  "use strict";
+
+  // Kısa yardımcılar: görsel yollarını tek tek yazmamak için.
+  const dir = (id) => "assets/img/games/" + id + "/";
+  const shots = (id, n, suffix) => Array.from({ length: n }, (_, i) => dir(id) + "shot-" + (i + 1) + (suffix || "") + ".webp");
+
+  const GAMES = [
+    /* ------------------------------------------------------------------ */
+    {
+      id: "ruya-kitapcisi",
+      order: 1,
+      featured: true,
+      status: "review",
+      accent: "#8B5CF6",
+      title: { tr: "Rüya Kitapçısı", en: "Rüya Kitapçısı" },
+      tagline: { tr: "Kelime Oyunu", en: "Word Puzzle" },
+      short: {
+        tr: "Kelimeleri al, yerine koy, yolunu aç! Defter sayfalarında bulmaca macerası.",
+        en: "Grab words, drop them in place, clear your path! A puzzle platformer on paper."
+      },
+      description: {
+        tr: [
+          "Rüya Kitapçısı'nda her seviye bir defter sayfası. Mürekkepten küçük bir kahramanla sayfada koş, zıpla, merdivenlere tırman; yolunu kapatan kelimeleri al, doğru boşluğa koy ve süre bitmeden sayfanın sonuna ulaş.",
+          "Kelimeler bu oyunda hem bulmaca hem de yolun kendisi: YAY koyarsan yükseğe fırlarsın, KÖPRÜ koyarsan uçurumu geçersin, DUVAR'ı kaldırırsan yol açılır. Hangi kelimeyi nereye koyacağını düşün, hızlı ol, üç yıldızı kap!",
+          "Oyun ücretsizdir; isteğe bağlı ödüllü reklamlar ve bölüm aralarında seyrek kısa reklamlar içerir. Oyunun tamamı satın alma yapmadan oynanabilir; gerçek parayla şansa bağlı hiçbir şey satılmaz."
+        ],
+        en: [
+          "In Rüya Kitapçısı every level is a notebook page. Run, jump and climb as Inky, a little ink hero; pick up the words that block your way, drop them into the right gap and reach the end of the page before time runs out.",
+          "Words are both the puzzle and the path: place SPRING to bounce high, place BRIDGE to cross a gap, move a WALL to open the way. Think, move fast, earn three stars!",
+          "The game is free to play, with optional rewarded ads and occasional short ads between levels. The whole game can be played without buying anything; nothing random is sold for real money."
+        ]
+      },
+      features: {
+        tr: [
+          "Hikâye modu: 12 bölüm, 360 sayfa; her bölüm kuralları değiştirir",
+          "Her bölüm sonunda temalı bir Silgi boss'uyla dövüş",
+          "Sonsuz mod ve her gün herkese aynı Günün Sayfası",
+          "24 başarım, gizli şiir ve kahraman giydirme",
+          "Boss dövüşlerine özel, öfkelendikçe değişen müzikler",
+          "İnternetsiz oynanır; Türkçe ve İngilizce"
+        ],
+        en: [
+          "Story mode: 12 chapters, 360 pages; every chapter changes the rules",
+          "A themed Eraser boss fight at the end of every chapter",
+          "Endless mode and a Daily Page that's the same for everyone",
+          "24 achievements, a hidden poem and hero dress-up",
+          "Boss music that gets angrier when the boss does",
+          "Plays offline; English and Turkish"
+        ]
+      },
+      genres: { tr: ["Kelime", "Bulmaca", "Platform"], en: ["Word", "Puzzle", "Platformer"] },
+      languages: ["tr", "en"],
+      ageRating: "PEGI 3 · ESRB Everyone",
+      platforms: ["Android"],
+      package: "com.ruyakitapcisi.oyun",
+      links: { googlePlay: "" },
+      media: {
+        icon: dir("ruya-kitapcisi") + "icon.webp",
+        cover: { tr: dir("ruya-kitapcisi") + "cover-tr.webp", en: dir("ruya-kitapcisi") + "cover.webp" },
+        screenshots: { tr: shots("ruya-kitapcisi", 5, "-tr"), en: shots("ruya-kitapcisi", 5) },
+        orientation: "landscape"
+      },
+      contactEmail: "caannoo666@gmail.com",
+      privacy: {
+        mode: "custom",
+        published: true,
+        updated: "2026-12-03",
+        sections: {
+          tr: [
+            { h: "1. Kim geliştiriyor", p: ["Rüya Kitapçısı, cano66 tarafından geliştirilmiştir. İletişim: caannoo666@gmail.com"] },
+            { h: "2. Oyunun kendisi hangi verileri toplar", p: ["Oyun senden gerçek adını, e-postanı, telefon numaranı, konumunu, rehberini ya da fotoğraflarını istemez. Oyunun ilerlemesi (sayfalar, yıldızlar, Mürekkep Damlası, görünüm, ayarlar) yalnızca cihazının kendi belleğinde saklanır ve geliştiriciye gönderilmez."] },
+            { h: "3. Sıralama ve karakter ismi (Google Firebase)", p: [
+              "Sıralamada görünmek için karakterine bir isim verebilirsin; zorunlu değildir. İsim verirsen Google Firebase sunucularında şunlar saklanır: seçtiğin **karakter ismi**, **toplam yıldız sayın**, **Sonsuz moddaki en iyi skorun**, bunlara ulaştığın zaman ve telefonuna otomatik verilen **anonim bir kimlik**. Karakter ismin ve skorların sıralamada diğer oyunculara görünür.",
+              "**Şikâyet:** Sıralamadaki uygunsuz bir ismi o satırdaki \"Bildir\" düğmesiyle bildirebilirsin. Bildirim, senin anonim kimliğinle birlikte bildirilen ismi ve kimliği saklar; yalnızca isimleri incelemek için kullanılır. Bildirdiğin oyuncu senin ekranında hemen gizlenir; uygunsuz bulunan isimler sunucudan silinir."
+            ] },
+            { h3: "Sıralama kaydını (hesabı) silme", p: ["Oyunda e-posta ya da şifreli bir hesap yoktur; isim verdiğinde telefonuna anonim bir sıralama kaydı açılır. Bu kaydı iki yolla sildirebilirsin:"], ul: [
+              "**Oyunun içinden:** Ayarlar › \"Sıralama kaydımı sil\". İsmin, yıldızların, Sonsuz mod skorun ve anonim kimliğin sunucudan hemen silinir.",
+              "**E-postayla** (oyunu sildiysen ya da düğmeyi kullanamıyorsan): caannoo666@gmail.com adresine \"Sıralama kaydımı silin\" konulu bir e-posta gönder ve karakter ismini yaz. Kaydın **en geç 30 gün** içinde silinir."
+            ], after: ["Silinen veriler: karakter ismi, toplam yıldız, Sonsuz mod skoru, bunlara ulaşma zamanı, anonim kimlik. Saklanan veri yoktur. Cihazındaki oyun ilerlemesi bu işlemle silinmez (Ayarlar › \"İlerlemeyi sıfırla\")."] },
+            { h: "4. Reklamlar (Google AdMob)", p: [
+              "Oyun ücretsizdir ve reklamlarla desteklenir. Reklamları **Google AdMob** gösterir. Reklam gösterebilmek için Google cihazından şunları toplayabilir ve işleyebilir: reklam kimliği (Android Advertising ID), IP adresinden çıkarılan yaklaşık konum (ülke/şehir düzeyi), cihaz modeli, işletim sistemi sürümü, dil, reklam etkileşimleri (gösterim, tıklama), hata ve performans bilgileri. Bunlar reklam göstermek, ölçmek ve dolandırıcılığı önlemek için kullanılır. Ayrıntı: [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)",
+              "Reklamların çoğu senin isteğinle açılır (ör. \"Reklam izle, +1 can\"); bölümler arasında seyrek kısa reklamlar da çıkabilir. Oyun yaşını sormaz; bu yüzden yalnızca genel izleyiciye uygun (G) ve kişiselleştirilmemiş reklamlar istenir. Önceki sürümlerde yaşını girmiş oyuncularda içerik seviyesi o yaşa göre kalır (16-17: PG, 18 ve üstü: T) ve 16 yaş ve üstünde kişiselleştirilmiş reklam gösterilebilir. Yetişkinlere yönelik (MA) reklam hiç gösterilmez.",
+              "**Seçimlerin:** Avrupa Ekonomik Alanı ve İngiltere'de gerektiğinde reklam izni sorulur; sorulduysa bu tercihi Ayarlar › \"Reklam izinleri\" düğmesinden değiştirebilirsin. Her yerde Android ayarlarından (Google › Reklamlar) reklam kimliğini silebilir ya da kişiselleştirilmiş reklamları kapatabilirsin."
+            ] },
+            { h: "5. Uygulama içi satın almalar", p: ["Oyun isteğe bağlı uygulama içi satın almalar içerir. Ödemeler tamamen Google Play tarafından işlenir; kart ya da ödeme bilgilerin bize ulaşmaz. Satın aldığın ürünlerin kaydı yalnızca cihazında ve Google Play hesabında tutulur. Parayla şansa bağlı ödül satılmaz; her paketin içeriği satın almadan önce yazılıdır."] },
+            { h: "6. Çocuklar ve yaş", p: ["Oyun 13 yaş ve üstü içindir; 13 yaşından küçüklere yönelik değildir ve onlardan bilerek veri toplamayız. Oyun doğum tarihini ya da yaşını sormaz. Yaşını bilmediğimiz için reklam istekleri \"rıza yaşının altında\" olarak işaretlenir: kişiselleştirilmiş reklam gösterilmez. Önceki sürümlerde doğum ayını ve yılını girdiysen bu bilgi yalnızca cihazında saklanır, hiçbir yere gönderilmez ve reklam seviyesini belirlemek için kullanılır (4. bölüm); 13 yaşından küçük olduğunu belirtmiş kullanıcılara oyun kapalı kalır. Bir çocuğun bilgisinin toplandığını düşünüyorsan caannoo666@gmail.com adresine yaz."] },
+            { h: "7. Titreşim ve bildirimler", p: [
+              "Oyun dokunmaları hissettirmek için titreşimi kullanır; Ayarlar'dan kapatılabilir.",
+              "Bildirimler isteğe bağlıdır ve varsayılan olarak kapalıdır. Ayarlar'dan açarsan oyun, canların dolduğunda ve iki gün oynamadığında telefonunda bir hatırlatma gösterir. Bu hatırlatmalar yalnızca telefonunda kurulur; hiçbir sunucuya veri gönderilmez."
+            ] },
+            { h: "8. Haklarınız", p: ["Cihazdaki ilerlemeyi silmek için oyunu kaldırman ya da Ayarlar › \"İlerlemeyi sıfırla\" seçeneğini kullanman yeterlidir. Sunucudaki sıralama kaydın için yukarıdaki \"Sıralama kaydını silme\" bölümüne bak. Google'ın topladığı reklam verileri için Google hesabının ve cihazının reklam ayarlarını kullanabilirsin."] },
+            { h: "9. Değişiklikler", p: ["Bu politika değişirse güncellenir ve tarihi değiştirilir."] }
+          ],
+          en: [
+            { h: "1. Developer", p: ["Rüya Kitapçısı is developed by cano66. Contact: caannoo666@gmail.com"] },
+            { h: "2. Data the game itself collects", p: ["The game does not ask for your real name, email, phone number, location, contacts or photos. Game progress (pages, stars, Ink Drops, looks, settings) is stored only on your device and is never sent to the developer."] },
+            { h: "3. Leaderboard and character name (Google Firebase)", p: [
+              "To appear on the leaderboard you may give your character a name; this is optional. If you do, Google Firebase stores your chosen **character name**, your **total star count**, your **best Endless mode score**, when you reached them, and an **anonymous ID** created automatically for your device. Your character name and scores are visible to other players on the leaderboard.",
+              "**Reporting:** you can report an inappropriate name with the \"Report\" button on its leaderboard row. A report stores your anonymous ID together with the reported name and ID, and is used only to review names. The reported player is hidden on your screen right away; names found inappropriate are deleted from the server."
+            ] },
+            { h3: "Deleting your leaderboard record (account)", p: ["The game has no email or password account; when you choose a name, an anonymous leaderboard record is created for your device. You can have it deleted in two ways:"], ul: [
+              "**In the game:** Settings › \"Delete My Leaderboard Record\". Your name, stars, Endless score and anonymous ID are deleted from the server immediately.",
+              "**By email** (if you uninstalled the game or cannot use the button): send an email titled \"Delete my leaderboard record\" to caannoo666@gmail.com with your character name. Your record will be deleted **within 30 days**."
+            ], after: ["Deleted data: character name, total stars, Endless score, when they were reached, anonymous ID. No data is retained. Your on-device progress is not deleted by this (use Settings › \"Reset Progress\")."] },
+            { h: "4. Advertising (Google AdMob)", p: [
+              "The game is free and supported by ads served by **Google AdMob**. To serve ads, Google may collect and process your device's advertising ID, approximate location derived from your IP address (country/city level), device model, OS version, language, ad interactions (impressions, clicks), and crash and performance data. This is used to show and measure ads and to prevent fraud. Details: [policies.google.com/technologies/partner-sites](https://policies.google.com/technologies/partner-sites)",
+              "Most ads are opened by your choice (e.g. \"Watch an ad, +1 life\"); short ads may occasionally appear between levels. The game does not ask your age, so it only requests general-audience (G), non-personalized ads. For players who entered their age in an earlier version, the content level still follows that age (16-17: PG, 18 and up: T), and personalized ads may be shown at 16 and up. Mature (MA) ads are never shown.",
+              "**Your choices:** in the EEA and UK you are asked for ad consent where required; if you were asked, you can change your choice any time in Settings › \"Ad Privacy\". Everywhere, you can reset or delete your advertising ID or opt out of personalized ads in Android settings (Google › Ads)."
+            ] },
+            { h: "5. In-app purchases", p: ["The game offers optional in-app purchases. Payments are processed entirely by Google Play; your card or payment details never reach us. A record of what you bought is kept only on your device and in your Google Play account. Nothing random is sold for real money; every pack's contents are listed before purchase."] },
+            { h: "6. Children and age", p: ["The game is intended for ages 13 and up; it is not directed to children under 13 and we do not knowingly collect data from them. The game does not ask your date of birth or age. Because we don't know your age, ad requests are tagged as \"under the age of consent\": personalized ads are not shown. If you entered your birth month and year in an earlier version, that information stays only on your device, is never sent anywhere and is used only to set the ad content level (section 4); the game stays closed for users who stated they are under 13. If you believe a child's information has been collected, write to caannoo666@gmail.com."] },
+            { h: "7. Vibration and notifications", p: [
+              "The game uses vibration for touch feedback; you can turn it off in Settings.",
+              "Notifications are optional and off by default. If you turn them on in Settings, the game shows a reminder on your phone when your lives are full and when you haven't played for two days. These reminders are scheduled only on your phone; no data is sent to any server."
+            ] },
+            { h: "8. Your rights", p: ["To delete the progress on your device, uninstall the game or use Settings › \"Reset Progress\". For your leaderboard record on the server, see \"Deleting your leaderboard record\" above. For ad data collected by Google, use your Google account and device ad settings."] },
+            { h: "9. Changes", p: ["If this policy changes, it will be updated and its date changed."] }
+          ]
+        }
+      }
+    },
+
+    /* ------------------------------------------------------------------ */
+    {
+      id: "yildiz-avcisi",
+      order: 2,
+      featured: true,
+      status: "testing",
+      accent: "#19D3FF",
+      title: { tr: "Yıldız Avcısı", en: "Yıldız Avcısı" },
+      tagline: { tr: "Uzay Koşusu", en: "Space Runner" },
+      short: {
+        tr: "Neon uzay yolunda kay, yıldızları topla, bossları yen ve efsane gemileri aç!",
+        en: "Dodge across a neon space road, collect stars, beat bosses, unlock legend ships!"
+      },
+      description: {
+        tr: [
+          "Neon ışıklı bir uzay yolunda son hızla uç! Meteorların, mayınların ve lazerlerin arasından süzül, yıldızları topla, kombonu büyüt ve rekorunu kır.",
+          "Ekranı sağa sola kaydır, gerisini geminin hızı halletsin. Öğrenmesi saniyeler, ustalaşması haftalar sürer. Her engel dalgasında mutlaka bir geçiş yolu vardır; ödüllü reklamlar her zaman isteğe bağlıdır."
+        ],
+        en: [
+          "Fly at full speed down a neon-lit space road! Weave between meteors, mines and lasers, collect stars, grow your combo and break your record.",
+          "Swipe left and right and let your ship's speed do the rest. Seconds to learn, weeks to master. Every obstacle wave always has a way through, and rewarded ads are always optional."
+        ]
+      },
+      features: {
+        tr: [
+          "Tek parmakla oynanış",
+          "Dört farklı bölgede dev boss savaşları",
+          "Her birinin özel gücü olan 10 gemi, 5 seviye yükseltme",
+          "13 kaplama, hareketli ışıklı efsane kaplamalar",
+          "Günün Parkuru, haftalık etkinlikler, günlük görevler",
+          "5 dil: Türkçe, English, Español, Português, Deutsch"
+        ],
+        en: [
+          "One-finger controls",
+          "Giant boss battles across four regions",
+          "10 ships, each with a special power and 5 upgrade levels",
+          "13 skins, including animated legendary ones",
+          "Daily Run, weekly events and daily missions",
+          "5 languages: Turkish, English, Spanish, Portuguese, German"
+        ]
+      },
+      genres: { tr: ["Arcade", "Sonsuz koşu", "Uzay"], en: ["Arcade", "Endless runner", "Space"] },
+      languages: ["tr", "en", "es", "pt", "de"],
+      ageRating: "",
+      platforms: ["Android"],
+      package: "com.yildizavcisi.game",
+      links: { googlePlay: "" },
+      media: {
+        icon: dir("yildiz-avcisi") + "icon.webp",
+        cover: dir("yildiz-avcisi") + "cover.webp",
+        screenshots: shots("yildiz-avcisi", 5),
+        orientation: "portrait"
+      },
+      contactEmail: "caannoo666@gmail.com",
+      privacy: {
+        mode: "custom",
+        published: true,
+        updated: "2026-12-05",
+        sections: {
+          tr: [
+            { p: ["Bu politika, cano66 tarafından yayınlanan Yıldız Avcısı mobil oyununun (\"Oyun\") hangi verileri nasıl kullandığını açıklar."] },
+            { h: "1. Bizim topladığımız veriler", p: ["Oyunun kendi sunucusu yoktur. Adınızı, e-posta adresinizi, konumunuzu, rehberinizi ya da fotoğraflarınızı toplamayız. İlerlemeniz (yıldızlar, gemiler, ayarlar, rekorlar) yalnızca telefonunuzda saklanır."] },
+            { h: "2. Üçüncü taraf hizmetler", ul: [
+              "**Google AdMob (reklamlar):** Reklam göstermek, reklamları ölçmek ve kötüye kullanımı önlemek için reklam kimliği, IP adresi, cihaz ve uygulama bilgileri ile reklam etkileşimleri gibi verileri toplayabilir. Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de oyun açılışta Google'ın izin formunu gösterir; seçiminizi Ayarlar › Reklam Gizlilik Seçenekleri'nden değiştirebilirsiniz. \"Reklamsız Oyun\" satın alınırsa geçiş reklamları gösterilmez. Ayrıntılar: [Google'ın verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites).",
+              "**Google Play Faturalandırma (satın almalar):** Ödemeler tamamen Google Play tarafından işlenir. Kart veya ödeme bilgilerinizi görmeyiz; oyun yalnızca hangi ürünün satın alındığını öğrenir.",
+              "**Google Play Oyunlar (isteğe bağlı bulut kaydı ve skor tabloları):** Bu özelliği açarsanız ilerlemeniz Google hesabınıza bağlı Google Play Oyunlar kayıt alanında saklanır. Puanlarınız ise oyuncu adınızla birlikte skor tablolarında gösterilir."
+            ], after: ["Bu hizmetler kendi gizlilik politikalarına tabidir: [Google Gizlilik Politikası](https://policies.google.com/privacy)."] },
+            { h: "3. Çocuklar", p: ["Oyun 13 yaş altındaki çocuklara yönelik değildir. 13 yaş altındaki çocuklardan bilerek kişisel veri toplamayız."] },
+            { h: "4. Verilerinizi silme", p: ["Oyunu kaldırdığınızda telefondaki tüm oyun verileri silinir. Bulut kaydını Google Play Oyunlar uygulamasından ya da Google hesabınızın veri ayarlarından silebilirsiniz. Reklam kimliğinizi telefonunuzun ayarlarından sıfırlayabilir veya silebilirsiniz."] },
+            { h: "5. Değişiklikler ve iletişim", p: ["Bu politika değişirse bu sayfa güncellenir. Sorularınız için: caannoo666@gmail.com"] }
+          ],
+          en: [
+            { p: ["This policy explains what data the Yıldız Avcısı (Star Hunter) mobile game (\"the Game\"), published by cano66, uses and how."] },
+            { h: "1. Data we collect", p: ["The Game has no server of its own. We do not collect your name, email address, location, contacts or photos. Your progress (stars, ships, settings, high scores) is stored only on your phone."] },
+            { h: "2. Third-party services", ul: [
+              "**Google AdMob (ads):** may collect the advertising ID, IP address, device and app information and ad interactions to show and measure ads and prevent fraud. In the EEA, the UK and Switzerland the Game shows Google's consent form at launch; you can change your choice under Settings › Ad Privacy Options. If \"No Ads\" is purchased, interstitial ads are not shown. Details: [How Google uses data](https://policies.google.com/technologies/partner-sites).",
+              "**Google Play Billing (purchases):** payments are processed entirely by Google Play. We never see your card or payment details; the Game only learns which product was bought.",
+              "**Google Play Games (optional cloud save and leaderboards):** if you turn this on, your progress is stored in Google Play Games saved games linked to your Google account, and your scores are shown on leaderboards with your player name."
+            ], after: ["These services follow their own policies: [Google Privacy Policy](https://policies.google.com/privacy)."] },
+            { h: "3. Children", p: ["The Game is not directed to children under 13. We do not knowingly collect personal data from children under 13."] },
+            { h: "4. Deleting your data", p: ["Uninstalling the Game deletes all game data on your phone. You can delete the cloud save from the Google Play Games app or your Google account data settings. You can reset or delete your advertising ID in your phone's settings."] },
+            { h: "5. Changes and contact", p: ["If this policy changes, this page will be updated. Questions: caannoo666@gmail.com"] }
+          ]
+        }
+      }
+    }
+
+    /* ------------------------------------------------------------------
+       ŞABLON — yeni oyun için kopyala, yukarıdaki son "}" işaretinden sonra
+       bir virgül koyup yapıştır ve alanları doldur:
+
+    {
+      id: "oyun-adi",
+      order: 10,
+      featured: false,
+      status: "development",
+      accent: "#2E9BFF",
+      title: { tr: "Oyun Adı", en: "Game Name" },
+      tagline: { tr: "Tür", en: "Genre" },
+      short: { tr: "Kısa açıklama (80 karakter).", en: "Short description (80 characters)." },
+      description: { tr: ["Paragraf 1", "Paragraf 2"], en: ["Paragraph 1", "Paragraph 2"] },
+      features: { tr: ["Özellik"], en: ["Feature"] },
+      genres: { tr: ["Bulmaca"], en: ["Puzzle"] },
+      languages: ["tr", "en"],
+      ageRating: "",
+      platforms: ["Android"],
+      package: "com.ornek.oyun",
+      links: { googlePlay: "" },
+      media: {
+        icon: dir("oyun-adi") + "icon.webp",
+        cover: dir("oyun-adi") + "cover.webp",
+        screenshots: shots("oyun-adi", 4),
+        orientation: "landscape"
+      },
+      contactEmail: "",
+      privacy: {
+        mode: "template",
+        published: false,
+        updated: "",
+        dataSafety: { ownServer: false, ads: "admob", adConsentForm: true, iap: true, playGames: false,
+                      cloudSave: false, analytics: false, crashReporting: false, localNotifications: false,
+                      minAge: 13, accountSystem: false }
+      }
+    }
+    ------------------------------------------------------------------ */
+  ];
+
+  window.CANO66_GAMES = GAMES.sort((a, b) => (a.order || 999) - (b.order || 999));
+})();
