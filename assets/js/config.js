@@ -15,6 +15,7 @@ window.CANO66_SITE = {
     youtube: "https://www.youtube.com/@cano66games",
     tiktok: "https://www.tiktok.com/@cano66games",
     instagram: "https://www.instagram.com/cano66games/",
+    threads: "https://www.threads.com/@cano66games",
     x: ""
   },
   // Sitenin gizlilik politikasının son güncellenme tarihi (YYYY-AA-GG).
