@@ -124,7 +124,7 @@
     const year = new Date().getFullYear();
     const since = SITE.foundedYear && SITE.foundedYear < year ? SITE.foundedYear + "–" + year : year;
     const gameLinks = GAMES.slice(0, 6).map((g) => '<li><a href="' + gameUrl(g) + '">' + esc(L(g.title)) + "</a></li>").join("");
-    const social = Object.entries(SITE.social || {}).filter(([, v]) => v).map(([k, v]) => '<li><a href="' + esc(v) + '" target="_blank" rel="noopener me">' + esc(k.charAt(0).toUpperCase() + k.slice(1)) + "</a></li>").join("");
+    const social = Object.entries(SITE.social || {}).filter(([, v]) => v).map(([k, v]) => '<li><a href="' + esc(v) + '" target="_blank" rel="noopener me">' + esc({ youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram", x: "X" }[k] || k) + "</a></li>").join("");
     el.className = "site-footer";
     el.innerHTML =
       '<div class="container"><div class="footer-grid">' +

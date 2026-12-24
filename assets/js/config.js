@@ -12,8 +12,8 @@ window.CANO66_SITE = {
   googlePlayDeveloper: "",
   // Sosyal hesaplar: boş olanlar görünmez.
   social: {
-    youtube: "",
-    tiktok: "",
+    youtube: "https://www.youtube.com/@cano66games",
+    tiktok: "https://www.tiktok.com/@cano66games",
     instagram: "",
     x: ""
   },
