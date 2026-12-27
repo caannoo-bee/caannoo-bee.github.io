@@ -251,12 +251,12 @@
       description: {
         tr: [
           "Kendi donut dükkânına hoş geldin! Bir yığına dokun, aynı lezzetin üstüne taşı ve dört aynı donutu bir araya getir. Dolan kutu, onu sipariş eden müşteriye gider. Tezgâhı izle, çünkü sıra önemli.",
-          "Süre sayacı, can sınırı ve reklam yok. Bölümleri geçtikçe para kazanır, dükkânını adım adım döşersin. Takıldığında geri al, ipucu ve ek çubuk yardımına koşar.",
+          "Süre sayacı, can sınırı ve zorunlu reklam yok. Bölümleri geçtikçe para kazanır, dükkânını adım adım döşersin. Takıldığında geri al, ipucu ve ek çubuk yardımına koşar.",
           "Satın alımlar isteğe bağlıdır ve her bölüm onlar olmadan da çözülebilir."
         ],
         en: [
           "Welcome to your own little donut bakery! Tap a stack, move it to a matching flavor and line up four of a kind. The finished box goes to the guest who ordered it. Watch the counter, because the order you finish stacks in matters.",
-          "There is no timer, no life limit and no ads. Earn coins as you clear levels and furnish your bakery piece by piece. When you get stuck, undo, hint and an extra peg are there to help.",
+          "There is no timer, no life limit and no forced ads. Earn coins as you clear levels and furnish your bakery piece by piece. When you get stuck, undo, hint and an extra peg are there to help.",
           "Purchases are optional, and every level can be solved without them."
         ]
       },
@@ -266,7 +266,7 @@
           "Kendi siparişleri olan altı hayvan müşteri",
           "Gizemli donutlar ve kapalı çubuklar",
           "Dükkânını döşemek için dokuz eşya",
-          "Süre yok, can yok, reklam yok",
+          "Süre yok, can yok, zorunlu reklam yok",
           "İnternetsiz oynanır, telefon ve tablete uyar",
           "3 dil: Türkçe, English, Español"
         ],
@@ -275,7 +275,7 @@
           "Six animal guests with their own orders",
           "Mystery donuts and covered pegs",
           "Nine pieces of furniture for your bakery",
-          "No timer, no lives, no ads",
+          "No timer, no lives, no forced ads",
           "Plays offline, on phone and tablet",
           "3 languages: English, Spanish, Turkish"
         ]
@@ -300,23 +300,35 @@
         sections: {
           tr: [
             { p: ["Bu politika, cano66 tarafından yayınlanan **Glaze & Serve: Donut Sort** mobil oyununun (\"Oyun\") hangi verileri nasıl kullandığını açıklar."] },
-            { h: "1. Bizim topladığımız veriler", p: ["Kişisel veri toplamayız ve paylaşmayız. Oyunun kendi sunucusu, kullanıcı hesabı, reklamı ve analiz aracı yoktur. Adınızı, e-posta adresinizi, konumunuzu, rehberinizi ya da fotoğraflarınızı istemeyiz."] },
+            { h: "1. Bizim topladığımız veriler", p: ["Oyunun kendi sunucusu, kullanıcı hesabı ve ayrı bir analiz aracı yoktur, bize kişisel veri gönderilmez. İsteğe bağlı reklamlar için Google AdMob'un işlediği veriler 4. bölümde anlatılır. Adınızı, e-posta adresinizi, konumunuzu, rehberinizi ya da fotoğraflarınızı istemeyiz."] },
             { h: "2. Telefonunuzda saklananlar", p: ["Bölümünüz, paralarınız, dükkân eşyalarınız ve ayarlarınız yalnızca telefonunuzda saklanır. Telefonunuzda Google yedeklemesi açıksa Android bu kaydın bir kopyasını kendi Google hesabınızda tutabilir. Bu kopyaya biz erişemeyiz."] },
             { h: "3. Satın almalar", p: ["**Google Play Faturalandırma:** İsteğe bağlı satın almalar tamamen Google Play tarafından işlenir. Kart veya ödeme bilgilerinizi görmeyiz. Oyun, hangi ürünün satın alındığını öğrenir ve her satın almayı bir kez teslim edebilmek için Google Play'in verdiği satın alma kodunu telefonunuzda tutar. Google'ın kendi politikası geçerlidir: [Google Gizlilik Politikası](https://policies.google.com/privacy)."] },
-            { h: "4. İzinler", p: ["Titreşim izni dokunma geri bildirimi için, internet ve ağ durumu izinleri ile faturalandırma izni Google Play satın almaları için kullanılır. Oyun internetsiz de oynanır."] },
-            { h: "5. Çocuklar", p: ["Oyun 13 yaş altındaki çocuklara yönelik değildir. 13 yaş altındaki çocuklardan bilerek kişisel veri toplamayız."] },
-            { h: "6. Verilerinizi silme", p: ["Oyunu kaldırdığınızda telefondaki oyun verileri silinir. Google yedeğini Google hesabınızın yedekleme ayarlarından silebilirsiniz. Elimizde size ait veri olmadığı için ayrıca bir silme talebi göndermeniz gerekmez."] },
-            { h: "7. Değişiklikler ve iletişim", p: ["Bu politika değişirse bu sayfa ve üstündeki tarih güncellenir. Sorularınız için: caannoo666@gmail.com"] }
+            { h: "4. İsteğe bağlı reklamlar (Google AdMob)", p: [
+              "1.2.0 sürümünden itibaren Oyun'da ödüllü reklamlar vardır. Reklam yalnızca siz \"Reklam izle\" düğmesine bastığınızda açılır, bölüm aralarında kendiliğinden reklam çıkmaz. İzlemeden de her bölüm oynanabilir.",
+              "Reklamları **Google AdMob** gösterir. Google reklam göstermek, ölçmek ve kötüye kullanımı önlemek için şunları toplayabilir ve işleyebilir: reklam kimliği ve benzeri cihaz kimlikleri, IP adresi ve bundan çıkarılan yaklaşık konum, cihaz ve uygulama bilgileri, reklam ve uygulama etkileşimleri, performans ve hata bilgileri. Reklamı önceden hazırlamak için bu veriler, düğmeye basmadan önce de işlenebilir. Ayrıntılar: [Google'ın verileri nasıl kullandığı](https://policies.google.com/technologies/partner-sites).",
+              "Oyun yaşınızı sormaz. Bu yüzden yalnızca genel izleyiciye uygun (G) ve kişiselleştirilmemiş reklamlar ister.",
+              "**Seçimleriniz:** Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de Google'ın izin formu gösterilir. Seçiminizi Ayarlar › Gizlilik › Reklam tercihleri düğmesinden değiştirebilirsiniz. Her yerde Android ayarlarından (Google › Reklamlar) reklam kimliğinizi sıfırlayabilir veya silebilirsiniz."
+            ] },
+            { h: "5. İzinler", p: ["Titreşim izni dokunma geri bildirimi için kullanılır. İnternet ve ağ durumu izinleri reklamlar ve Google Play satın almaları için, faturalandırma izni satın almalar için, reklam kimliği izinleri AdMob için kullanılır. Oyun internetsiz de oynanır."] },
+            { h: "6. Çocuklar", p: ["Oyun 13 yaş altındaki çocuklara yönelik değildir. 13 yaş altındaki çocuklardan bilerek kişisel veri toplamayız."] },
+            { h: "7. Verilerinizi silme", p: ["Oyunu kaldırdığınızda telefondaki oyun verileri silinir. Google yedeğini Google hesabınızın yedekleme ayarlarından silebilirsiniz. Elimizde size ait veri olmadığı için bize ayrıca bir silme talebi göndermeniz gerekmez. AdMob'un işlediği veriler için Google'ın gizlilik politikası geçerlidir."] },
+            { h: "8. Değişiklikler ve iletişim", p: ["Bu politika değişirse bu sayfa ve üstündeki tarih güncellenir. Sorularınız için: caannoo666@gmail.com"] }
           ],
           en: [
             { p: ["This policy explains what data the **Glaze & Serve: Donut Sort** mobile game (\"the Game\"), published by cano66, uses and how."] },
-            { h: "1. Data we collect", p: ["We do not collect or share personal data. The Game has no server of its own, no user accounts, no ads and no analytics. We do not ask for your name, email address, location, contacts or photos."] },
+            { h: "1. Data we collect", p: ["The Game has no server of its own, no user accounts and no separate analytics tool, and no personal data is sent to us. Section 4 explains what Google AdMob processes for the optional ads. We do not ask for your name, email address, location, contacts or photos."] },
             { h: "2. What is stored on your phone", p: ["Your level, coins, bakery furniture and settings are stored only on your phone. If Google backup is turned on, Android may keep a copy of this save in your own Google account. We cannot access that copy."] },
             { h: "3. Purchases", p: ["**Google Play Billing:** optional purchases are processed entirely by Google Play. We never see your card or payment details. The Game learns which product was bought and keeps the purchase token from Google Play on your phone so that each purchase is delivered once. Google's own policy applies: [Google Privacy Policy](https://policies.google.com/privacy)."] },
-            { h: "4. Permissions", p: ["The vibration permission is used for touch feedback. The internet, network state and billing permissions are used for Google Play purchases. The Game can be played offline."] },
-            { h: "5. Children", p: ["The Game is not directed to children under 13. We do not knowingly collect personal data from children under 13."] },
-            { h: "6. Deleting your data", p: ["Uninstalling the Game deletes its data from your phone. You can delete the Google backup in your Google account's backup settings. We hold no data about you, so there is no separate deletion request to send."] },
-            { h: "7. Changes and contact", p: ["If this policy changes, this page and its date will be updated. Questions: caannoo666@gmail.com"] }
+            { h: "4. Optional ads (Google AdMob)", p: [
+              "From version 1.2.0 the Game offers rewarded ads. An ad opens only when you tap a \"Watch ad\" button; no ad appears on its own between levels. Every level can be played without watching any.",
+              "Ads are served by **Google AdMob**. To show and measure ads and to prevent abuse, Google may collect and process: your advertising ID and similar device identifiers, your IP address and the approximate location derived from it, device and app information, ad and app interactions, and performance and crash information. Because an ad is prepared in advance, this data may be processed before you tap the button. Details: [How Google uses data](https://policies.google.com/technologies/partner-sites).",
+              "The Game does not ask your age, so it only requests general-audience (G), non-personalized ads.",
+              "**Your choices:** in the EEA, the UK and Switzerland you are shown Google's consent form. You can change your choice under Settings › Privacy › Ad choices. Everywhere, you can reset or delete your advertising ID in Android settings (Google › Ads)."
+            ] },
+            { h: "5. Permissions", p: ["The vibration permission is used for touch feedback. The internet and network state permissions are used for ads and Google Play purchases, the billing permission for purchases, and the advertising ID permissions for AdMob. The Game can be played offline."] },
+            { h: "6. Children", p: ["The Game is not directed to children under 13. We do not knowingly collect personal data from children under 13."] },
+            { h: "7. Deleting your data", p: ["Uninstalling the Game deletes its data from your phone. You can delete the Google backup in your Google account's backup settings. We hold no data about you, so there is no separate deletion request to send to us. Data processed by AdMob is covered by Google's privacy policy."] },
+            { h: "8. Changes and contact", p: ["If this policy changes, this page and its date will be updated. Questions: caannoo666@gmail.com"] }
           ]
         }
       }
