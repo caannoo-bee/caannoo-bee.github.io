@@ -233,6 +233,93 @@
           ]
         }
       }
+    },
+
+    /* ------------------------------------------------------------------ */
+    {
+      id: "glaze-and-serve",
+      order: 3,
+      featured: true,
+      status: "review",
+      accent: "#F2709C",
+      title: { tr: "Glaze & Serve", en: "Glaze & Serve" },
+      tagline: { tr: "Donut Sıralama", en: "Donut Sort" },
+      short: {
+        tr: "Donutları sırala, kutula ve sevimli hayvan müşterilere sun. İnternetsiz oyna.",
+        en: "Sort donuts, box the stacks and serve cute animal guests. Plays offline."
+      },
+      description: {
+        tr: [
+          "Kendi donut dükkânına hoş geldin! Bir yığına dokun, aynı lezzetin üstüne taşı ve dört aynı donutu bir araya getir. Dolan kutu, onu sipariş eden müşteriye gider. Tezgâhı izle, çünkü sıra önemli.",
+          "Süre sayacı, can sınırı ve reklam yok. Bölümleri geçtikçe para kazanır, dükkânını adım adım döşersin. Takıldığında geri al, ipucu ve ek çubuk yardımına koşar.",
+          "Satın alımlar isteğe bağlıdır ve her bölüm onlar olmadan da çözülebilir."
+        ],
+        en: [
+          "Welcome to your own little donut bakery! Tap a stack, move it to a matching flavor and line up four of a kind. The finished box goes to the guest who ordered it. Watch the counter, because the order you finish stacks in matters.",
+          "There is no timer, no life limit and no ads. Earn coins as you clear levels and furnish your bakery piece by piece. When you get stuck, undo, hint and an extra peg are there to help.",
+          "Purchases are optional, and every level can be solved without them."
+        ]
+      },
+      features: {
+        tr: [
+          "Çözülebilirliği denetlenmiş 500 bölüm, sonrasında sonsuz oyun",
+          "Kendi siparişleri olan altı hayvan müşteri",
+          "Gizemli donutlar ve kapalı çubuklar",
+          "Dükkânını döşemek için dokuz eşya",
+          "Süre yok, can yok, reklam yok",
+          "İnternetsiz oynanır, telefon ve tablete uyar",
+          "3 dil: Türkçe, English, Español"
+        ],
+        en: [
+          "500 solver-checked levels, then endless play",
+          "Six animal guests with their own orders",
+          "Mystery donuts and covered pegs",
+          "Nine pieces of furniture for your bakery",
+          "No timer, no lives, no ads",
+          "Plays offline, on phone and tablet",
+          "3 languages: English, Spanish, Turkish"
+        ]
+      },
+      genres: { tr: ["Bulmaca", "Sıralama", "Rahatlatıcı"], en: ["Puzzle", "Sorting", "Casual"] },
+      languages: ["en", "es", "tr"],
+      ageRating: "",
+      platforms: ["Android"],
+      package: "com.glazeandserve.donutsort",
+      links: { googlePlay: "" },
+      media: {
+        icon: dir("glaze-and-serve") + "icon.webp",
+        cover: dir("glaze-and-serve") + "cover.webp",
+        screenshots: shots("glaze-and-serve", 5),
+        orientation: "portrait"
+      },
+      contactEmail: "",
+      privacy: {
+        mode: "custom",
+        published: true,
+        updated: "2026-12-27",
+        sections: {
+          tr: [
+            { p: ["Bu politika, cano66 tarafından yayınlanan **Glaze & Serve: Donut Sort** mobil oyununun (\"Oyun\") hangi verileri nasıl kullandığını açıklar."] },
+            { h: "1. Bizim topladığımız veriler", p: ["Kişisel veri toplamayız ve paylaşmayız. Oyunun kendi sunucusu, kullanıcı hesabı, reklamı ve analiz aracı yoktur. Adınızı, e-posta adresinizi, konumunuzu, rehberinizi ya da fotoğraflarınızı istemeyiz."] },
+            { h: "2. Telefonunuzda saklananlar", p: ["Bölümünüz, paralarınız, dükkân eşyalarınız ve ayarlarınız yalnızca telefonunuzda saklanır. Telefonunuzda Google yedeklemesi açıksa Android bu kaydın bir kopyasını kendi Google hesabınızda tutabilir. Bu kopyaya biz erişemeyiz."] },
+            { h: "3. Satın almalar", p: ["**Google Play Faturalandırma:** İsteğe bağlı satın almalar tamamen Google Play tarafından işlenir. Kart veya ödeme bilgilerinizi görmeyiz. Oyun, hangi ürünün satın alındığını öğrenir ve her satın almayı bir kez teslim edebilmek için Google Play'in verdiği satın alma kodunu telefonunuzda tutar. Google'ın kendi politikası geçerlidir: [Google Gizlilik Politikası](https://policies.google.com/privacy)."] },
+            { h: "4. İzinler", p: ["Titreşim izni dokunma geri bildirimi için, internet ve ağ durumu izinleri ile faturalandırma izni Google Play satın almaları için kullanılır. Oyun internetsiz de oynanır."] },
+            { h: "5. Çocuklar", p: ["Oyun 13 yaş altındaki çocuklara yönelik değildir. 13 yaş altındaki çocuklardan bilerek kişisel veri toplamayız."] },
+            { h: "6. Verilerinizi silme", p: ["Oyunu kaldırdığınızda telefondaki oyun verileri silinir. Google yedeğini Google hesabınızın yedekleme ayarlarından silebilirsiniz. Elimizde size ait veri olmadığı için ayrıca bir silme talebi göndermeniz gerekmez."] },
+            { h: "7. Değişiklikler ve iletişim", p: ["Bu politika değişirse bu sayfa ve üstündeki tarih güncellenir. Sorularınız için: caannoo666@gmail.com"] }
+          ],
+          en: [
+            { p: ["This policy explains what data the **Glaze & Serve: Donut Sort** mobile game (\"the Game\"), published by cano66, uses and how."] },
+            { h: "1. Data we collect", p: ["We do not collect or share personal data. The Game has no server of its own, no user accounts, no ads and no analytics. We do not ask for your name, email address, location, contacts or photos."] },
+            { h: "2. What is stored on your phone", p: ["Your level, coins, bakery furniture and settings are stored only on your phone. If Google backup is turned on, Android may keep a copy of this save in your own Google account. We cannot access that copy."] },
+            { h: "3. Purchases", p: ["**Google Play Billing:** optional purchases are processed entirely by Google Play. We never see your card or payment details. The Game learns which product was bought and keeps the purchase token from Google Play on your phone so that each purchase is delivered once. Google's own policy applies: [Google Privacy Policy](https://policies.google.com/privacy)."] },
+            { h: "4. Permissions", p: ["The vibration permission is used for touch feedback. The internet, network state and billing permissions are used for Google Play purchases. The Game can be played offline."] },
+            { h: "5. Children", p: ["The Game is not directed to children under 13. We do not knowingly collect personal data from children under 13."] },
+            { h: "6. Deleting your data", p: ["Uninstalling the Game deletes its data from your phone. You can delete the Google backup in your Google account's backup settings. We hold no data about you, so there is no separate deletion request to send."] },
+            { h: "7. Changes and contact", p: ["If this policy changes, this page and its date will be updated. Questions: caannoo666@gmail.com"] }
+          ]
+        }
+      }
     }
 
     /* ------------------------------------------------------------------
